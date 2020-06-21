@@ -1,3 +1,3 @@
-In this less on we created a small traffic light using the Arduino, a breadboard, and some basic components.
+In this lesson we created a small traffic light using the Arduino, a breadboard, and some basic components.
 
 Lorem impsum...
