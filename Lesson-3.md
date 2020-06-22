@@ -1,4 +1,4 @@
-In this lesson, we read air quality and temperature from sensors using the Arduino Uno R3, then transmitted the data to the Raspberry Pi using a Serial connect, then we transmitted the data to the ThingSpeak server for further analysis.
+In this lesson, we read air quality and temperature from sensors using the Arduino Uno R3, then transmitted the data to the Raspberry Pi using a Serial connection, then we transmitted the data to the ThingSpeak server for further analysis.
 
 [Click Here for a video of this project in action.](https://youtu.be/cUD1Hkh5wd8)
 
