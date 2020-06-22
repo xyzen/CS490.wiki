@@ -1,0 +1,3 @@
+In this lesson we established communication between the Arduino and the Raspberry Pi using a USB cable, and we used the Raspberry Pi and Twython to tweet images directly from the Pi Camera.
+
+[Click Here for a video of this project in action.](https://youtu.be/euF1UE2MZaM)
