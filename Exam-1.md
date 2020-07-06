@@ -2,6 +2,10 @@
 
 *Note: Due to the lack of LEDs BLUE/GREEN were used for "good" state while YELLOW/RED were used for "alarm" state
 
+[Click Here for a video of this project in action.](https://youtu.be/a1Hpnr6lulM)
+
+[Click Here to view the code behind this project.](https://github.com/xyzen/CS490/tree/master/Exam1)
+
 **Components used:**
 * Arduino Uno R3
 * Breadboard
