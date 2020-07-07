@@ -1,4 +1,23 @@
-**Exam 1**: Involves working as a group in order to accomplish multiple tasks composed from previous lessons. By the end of our project we have setup 5 different sensors connected directly to the Arduino Uno, we're passing the readings into the MIT App using bluetooth and to the Raspberry Pi using serial. Connected to the Pi we have 16 LEDs for a total of 8 different sensor readings. The design will show 8 green LEDs if all sensor data is in the appropriate range. If a sensor exceeds the threshold set, then the respective green LED turns off and it's coupled red LED turns on to represent it's alarm state. Inside the MIT App we are displaying all 8 sensor readings. Like the LEDs, a sensor that goes out of bounds will display a yellow background behind the value and a notification will flash across the screen to indicate which values have entered an alarm state. In addition to showing values in the MIT app, we are also utilizing the ThingSpeak and Adafruit IO Dashboard API's to pass and illustrate data over time.
+**Team Info**:
+
+Tyler:https://github.com/xyzen/CS490/wiki/Exam-1
+
+Dylan: https://github.com/dagxk9/IoTStuff/wiki/Exam1
+
+Joshua:https://github.com/levizzzle/CS490/wiki/Project-1-Weather-Station
+
+
+Dylan focused on the Arduino Code
+Tyler Focused on the Raspberry pi Code
+Joshua focused on MIT app inventor and Adafruit Dashboard
+
+Along with that we all assisted each with any struggles or problems we had.
+
+
+
+
+
+**Project/Exam 1**: Involves working as a group in order to accomplish multiple tasks composed from previous lessons. By the end of our project we have setup 5 different sensors connected directly to the Arduino Uno, we're passing the readings into the MIT App using bluetooth and to the Raspberry Pi using serial. Connected to the Pi we have 16 LEDs for a total of 8 different sensor readings. The design will show 8 green LEDs if all sensor data is in the appropriate range. If a sensor exceeds the threshold set, then the respective green LED turns off and it's coupled red LED turns on to represent it's alarm state. Inside the MIT App we are displaying all 8 sensor readings. Like the LEDs, a sensor that goes out of bounds will display a yellow background behind the value and a notification will flash across the screen to indicate which values have entered an alarm state. In addition to showing values in the MIT app, we are also utilizing the ThingSpeak and Adafruit IO Dashboard API's to pass and illustrate data over time.
 
 *Note: Due to the lack of LEDs BLUE/GREEN were used for "good" state while YELLOW/RED were used for "alarm" state
 
@@ -478,3 +497,4 @@ while True:
 **Things Learned**
 
 Project 1 was a test of compilation, not only did we learn how to combine sensors for reading data but we also combined methods of communication. We learned how to manage multiple sensor readings and how to send identical packages using bluetooth to communicate with the MIT App and serial to communicate with the Pi.This was important to sync up our "alarm state" when sensor readings passed the given threshold in both the application and in the Pi code controlling the LEDs. Most importantly however we learned how to communicate with each other to share tasks and effectively produce results as we constructed the project, tested individual layers, and resolved any hurdles.
+
