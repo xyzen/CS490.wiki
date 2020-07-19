@@ -1,4 +1,4 @@
-In this lesson we deployed an object detection model to run object detection on images uploaded to a small website on the Raspberry Pi using tensorflow, OpenCV, Flask, and wtforms.
+In this lesson we deployed a computer vision model to run object detection on images uploaded to a small website on the Raspberry Pi using tensorflow, OpenCV, Flask, and wtforms.
 
 [Click Here to view the code behind this project.](https://github.com/xyzen/CS490/tree/master/Lesson11)
 
