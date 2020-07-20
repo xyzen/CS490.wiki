@@ -5,6 +5,12 @@ To deploy this applications, you will need to install flask, flask_wtf, wtforms,
 Example:
 `pip3 install flask flask_wtf wtforms flask_uploads tensorflow opencv-python==3.4.6.27`
 
+Once the dependencies are met, we are ready to run the application with the following commands in a bash terminal:
+```
+cd /path/to/CS490/Lesson11
+python3 app.py
+```
+
 [Click Here to view the code behind this project.](https://github.com/xyzen/CS490/tree/master/Lesson11)
 
 [Click Here for a video of this project in action.](https://youtu.be/UE5agroLK1c)
