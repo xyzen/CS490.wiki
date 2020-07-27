@@ -339,6 +339,8 @@ Finally, the data is injected into node-red each time the CSV file is updated by
 
 ![node-red flow](https://cdn.discordapp.com/attachments/727617035328028737/737096663486693376/unknown.png)
 
+![node-red dashboard charts](https://cdn.discordapp.com/attachments/727617035328028737/737099889347133562/unknown.png)
+
 Here is the physical setup used in the demonstration:
 
 ![Physical components](https://cdn.discordapp.com/attachments/727617035328028737/737098825948201041/exam2.png)
