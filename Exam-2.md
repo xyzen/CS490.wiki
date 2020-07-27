@@ -1,17 +1,19 @@
-In this exam, we gathered data from various sensors connected to the Arduino Uno, and passed their readings along to node-red on the Raspberry Pi for visualization in node-red-dashboard, as well as sharing via Twitter and email. We chose to use a Python3 script (Exam2.py) to interface between the Arduino and node-red by parsing lines from the serial connection and saving flagged values to a CSV file being watched by node-red, because this approach allowed us to easily separate the code for setting up, calibrating, and reading sensors (on the Arduino) from the node-red interface (on the Raspberry Pi).
+**Project 2**: In this exam, we gathered data from various sensors connected to the Arduino Uno, and passed their readings along to node-red on the Raspberry Pi for visualization in node-red-dashboard, as well as sharing via Twitter and email. We chose to use a Python3 script (Exam2.py) to interface between the Arduino and node-red by parsing lines from the serial connection and saving flagged values to a CSV file being watched by node-red, because this approach allowed us to easily separate the code for setting up, calibrating, and reading sensors (on the Arduino) from the node-red interface (on the Raspberry Pi).
 
-Dylan wrote the code for the Arduino and the Python script to extract values, and helped with the wiki. Levi created this wiki, and built the node-red flow for node-red dashboard, Twitter and email. Tyler wired up the sensors, integrated and ran the code, and created the demo video.
+**Contributions**
 
-[Click Here to view the code behind this project.](https://github.com/xyzen/CS490/tree/master/Exam2)
+* Dylan wrote the code for the Arduino and the Python script to extract values, and helped with the wiki
+* Levi created this wiki, and built the node-red flow for node-red dashboard, Twitter and email
+* Tyler wired up the sensors, integrated and ran the code, and created the demo video.
 
-[Click Here for a video of this project in action.](https://youtu.be/3crCLataI4A)
 
-Here is the physical setup used in the demonstration:
+**Physical Setup**
 
 ![Physical components](https://cdn.discordapp.com/attachments/727617035328028737/737098825948201041/exam2.png)
 
-First, the following sketch was uploaded to the Arduino in order to set up, calibrate, and obtain readings from the sensors and print them to serial with a designated flag ('MSG'):
+* First, the following sketch was uploaded to the Arduino in order to set up, calibrate, and obtain readings from the sensors and print them to serial with a designated flag ('MSG'):
 
+**Arduino Code**
 ```c
 // Ultrasonic sensor variables
 const int trigPin = 12;
@@ -305,8 +307,9 @@ void send_data(){
 }
 ```
 
-Next, the following Python script is run on the Raspberry Pi in order to read from the serial connection with the Arduino and write the data to the CSV file that is being watched by node-red:
+* Next, the following Python script is run on the Raspberry Pi in order to read from the serial connection with the Arduino and write the data to the CSV file that is being watched by node-red:
 
+**Python Code**
 ```py
 #Libraries
 import sys
@@ -339,20 +342,29 @@ if __name__ == "__main__":
         get_data()
 ```
 
-Finally, the data is injected into node-red each time the CSV file is updated by Python. Each data value is passed to a separate node-red dashboard chart, while all eight data values are used to construct the "Status" message that is posted to Twitter and sent via email.
+* Finally, the data is injected into node-red each time the CSV file is updated by Python. Each data value is passed to a separate node-red dashboard chart, while all eight data values are used to construct the "Status" message that is posted to Twitter and sent via email.
 
-Here is the flow:
+**Node-Red Flow**
 
 ![node-red flow](https://cdn.discordapp.com/attachments/727617035328028737/737096663486693376/unknown.png)
 
-Here are the node-red dashboard charts:
+**Node-Red Dashboard Charts**
 
 ![node-red dashboard charts](https://cdn.discordapp.com/attachments/727617035328028737/737099889347133562/unknown.png)
 
-Here are a few of the tweets:
+**Tweets**
 
 ![tweets](https://cdn.discordapp.com/attachments/727617035328028737/737101137160962078/unknown.png)\
 
-And here are some of the emails:
+**Emails**
 
 ![emails](https://cdn.discordapp.com/attachments/727617035328028737/737101771612356698/unknown.png)
+
+
+[Link to code](https://github.com/xyzen/CS490/tree/master/Exam2)
+
+[Link to Youtube](https://youtu.be/3crCLataI4A)
+
+**Things Learned**
+
+Project 2 taught us how to combine all the things we've learned across multiple devices and platforms. We've combined methods of communication, programming languages, and edge devices to create a complete system. From reading sensor data into the Arduino and passing into the Pi; To compiling CSV data and projecting to Twitter, Email, and Node-Red Dashboard; Project 2 provided a complete IoT picture from top to bottom. 
