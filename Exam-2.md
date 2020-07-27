@@ -6,6 +6,10 @@ Dylan wrote the code for the Arduino and the Python script to extract values, an
 
 [Click Here for a video of this project in action.](https://youtu.be/3crCLataI4A)
 
+Here is the physical setup used in the demonstration:
+
+![Physical components](https://cdn.discordapp.com/attachments/727617035328028737/737098825948201041/exam2.png)
+
 First, the following sketch was uploaded to the Arduino in order to set up, calibrate, and obtain readings from the sensors and print them to serial with a designated flag ('MSG'):
 
 ```c
@@ -337,14 +341,18 @@ if __name__ == "__main__":
 
 Finally, the data is injected into node-red each time the CSV file is updated by Python. Each data value is passed to a separate node-red dashboard chart, while all eight data values are used to construct the "Status" message that is posted to Twitter and sent via email.
 
+Here is the flow:
+
 ![node-red flow](https://cdn.discordapp.com/attachments/727617035328028737/737096663486693376/unknown.png)
+
+Here are the node-red dashboard charts:
 
 ![node-red dashboard charts](https://cdn.discordapp.com/attachments/727617035328028737/737099889347133562/unknown.png)
 
-![tweets](https://cdn.discordapp.com/attachments/727617035328028737/737101137160962078/unknown.png)
+Here are a few of the tweets:
+
+![tweets](https://cdn.discordapp.com/attachments/727617035328028737/737101137160962078/unknown.png)\
+
+And here are some of the emails:
 
 ![emails](https://cdn.discordapp.com/attachments/727617035328028737/737101771612356698/unknown.png)
-
-Here is the physical setup used in the demonstration:
-
-![Physical components](https://cdn.discordapp.com/attachments/727617035328028737/737098825948201041/exam2.png)
