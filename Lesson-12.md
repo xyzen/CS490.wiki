@@ -3,7 +3,7 @@ In this lesson, we built a small Flask application to run audio classification o
 
 # Overview
 
-## Preprocessing
+### Preprocessing
 
 First, we downloaded the [UrbanSound8k dataset](https://urbansounddataset.weebly.com/urbansound8k.html), and used librosa to load the .wav files and create Mel-Frequency Cepstral Cofficient spectrograms (MFCCSs) for each. When loading files with librosa, they will automatically be loaded with a sample rate of 22.05KHz, normalized bit depths (between -1 and 1), and a single channel (mono). We use librosa's mfcc function to generate MFCCSs for 40 frequencies, and numpy's pad function to standardize the length of each waveform to 174. Therefore, along with the single channel (mono) input, each example has the shape: (40, 174, 1). We then used a pandas dataframe, LabelEncoder, and to_categorical to encode the dataset and labels into numpy arrays to be saved and loaded later for training (x_train, x_test, y_train, y_test, yy, le).
 
@@ -80,7 +80,7 @@ np.save("./preprocessed/yy.npy", yy)
 np.save("./preprocessed/classes.npy", le.classes_)
 ```
 
-## Constructing and training the model
+### Constructing and training the model
 
 Next, we constructed, trained, and tested a CNN on our preprocessed dataset using keras.
 
@@ -175,7 +175,7 @@ score = model.evaluate(x_test, y_test, verbose=0)
 print("Testing Accuracy: ", score[1])
 ```
 
-## Flask application
+### Flask application
 
 Finally, we loaded the model into a simple Flask application to allow a user to upload a short .wav file and view the CNN's predicted classification. We used flask-wtf, wtforms, and flask_uploads to handle the UI and filehandling for the application. Once again, we used librosa to load the .wav and generate MFCCSs for the uploaded example before using it as input for the classifier.
 
@@ -270,7 +270,7 @@ if __name__ == "__main__":
 	app.run()
 ```
 
-## Screenshots of UI
+### Screenshots of UI
 
 # Links
 
