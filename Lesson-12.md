@@ -275,6 +275,8 @@ if __name__ == "__main__":
 
 ![classification example](https://cdn.discordapp.com/attachments/727617035328028737/738150109166043295/app_after.png)
 
+[Link to the Code](https://github.com/xyzen/CS490/tree/master/Lesson12)
+
 [Link to Youtube Video](https://youtu.be/xVmIANwzey0)
 
 **Things Learned**
