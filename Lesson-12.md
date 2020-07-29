@@ -1,8 +1,11 @@
+# Intro
 In this lesson, we built a small Flask application to run audio classification of ten different classes of urban noise.
+
+# Overview
 
 ## Preprocessing
 
-First, we downloaded the [UrbanSound8k dataset](https://urbansounddataset.weebly.com/urbansound8k.html), and used librosa to load the .wav files and create a Mel-Frequency Cepstral Cofficient spectrogram (MFCCS) for each. When loading files with librosa, they will automatically be loaded with a sample rate of 22.05KHz, normalized bit depths (between -1 and 1), and a single channel (mono). We use librosa's mfcc function to generate a MFCCS for 40 frequencies, and numpy's pad function to standardize the length of each waveform to 174. Therefore, along with the single channel (mono), each input has the shape: (40, 174, 1). We then used a pandas dataframe, LabelEncoder, and to_categorical to encode the dataset into numpy arrays to be saved and loaded later for training (x_train, x_test, y_train, y_test, yy, le).
+First, we downloaded the [UrbanSound8k dataset](https://urbansounddataset.weebly.com/urbansound8k.html), and used librosa to load the .wav files and create Mel-Frequency Cepstral Cofficient spectrograms (MFCCSs) for each. When loading files with librosa, they will automatically be loaded with a sample rate of 22.05KHz, normalized bit depths (between -1 and 1), and a single channel (mono). We use librosa's mfcc function to generate MFCCSs for 40 frequencies, and numpy's pad function to standardize the length of each waveform to 174. Therefore, along with the single channel (mono) input, each example has the shape: (40, 174, 1). We then used a pandas dataframe, LabelEncoder, and to_categorical to encode the dataset and labels into numpy arrays to be saved and loaded later for training (x_train, x_test, y_train, y_test, yy, le).
 
 ```py
 import pandas as pd
@@ -77,7 +80,9 @@ np.save("./preprocessed/yy.npy", yy)
 np.save("./preprocessed/classes.npy", le.classes_)
 ```
 
-## Contructing and training the model
+## Constructing and training the model
+
+Next, we constructed, trained, and tested a CNN on our preprocessed dataset using keras.
 
 ```py
 import numpy as np
@@ -169,3 +174,104 @@ print("Training Accuracy: ", score[1])
 score = model.evaluate(x_test, y_test, verbose=0)
 print("Testing Accuracy: ", score[1])
 ```
+
+## Flask application
+
+Finally, we loaded the model into a simple Flask application to allow a user to upload a short .wav file and view the CNN's predicted classification. We used flask-wtf, wtforms, and flask_uploads to handle the UI and filehandling for the application. Once again, we used librosa to load the .wav and generate MFCCSs for the uploaded example before using it as input for the classifier.
+
+```py
+from flask import Flask, render_template, url_for
+from flask_wtf import FlaskForm
+from wtforms import FileField
+from flask_uploads import configure_uploads, AUDIO, UploadSet
+import os
+import numpy as np
+import librosa
+from tensorflow import keras
+import tensorflow as tf
+from sklearn.preprocessing import LabelEncoder
+
+# Load model and label encoder
+model = keras.models.load_model("./saved_models/weights.best.basic_cnn.hdf5")
+le = LabelEncoder()
+le.classes_ = np.load("./saved_models/classes.npy")
+
+# data dims
+num_rows = 40
+num_columns = 174
+num_channels = 1
+
+# CODE FOR FLASK APP
+
+app = Flask(__name__, static_folder=os.path.join(os.getcwd(), "static"))
+app.config['SECRET_KEY'] = "clishmaclaver"
+app.config['UPLOADED_AUDIOSET_DEST'] = "static"
+
+audioset = UploadSet("audioset", AUDIO)
+configure_uploads(app, audioset)
+
+class AudioClassifyForm(FlaskForm):
+    audio = FileField("audio")
+
+@app.route("/", methods=["GET", "POST"])
+def home():
+    form = AudioClassifyForm()
+    if form.validate_on_submit():
+        filename = audioset.save(form.audio.data)
+        filename = os.path.join(os.getcwd(), "static", filename)
+        features = extract_features(filename)
+        features = features.reshape(40, 174, 1)
+        status = print_prediction(filename)
+        return render_template("index.html", form=form, status=status)
+    return render_template("index.html", form=form, status="")
+
+@app.route("/about")
+def about():
+    return "A simple Flask project for audio classification"
+
+# CODE FOR AUDIO CLASSIFICATION
+
+# print predictions
+def print_prediction(file_name):
+    status = []
+    prediction_feature = extract_features(file_name) 
+    prediction_feature = prediction_feature.reshape(1, num_rows, num_columns, num_channels)
+
+    predicted_vector = np.argmax(model.predict(prediction_feature), axis=-1)
+    predicted_class = le.inverse_transform(predicted_vector)
+    status.append("The predicted class is: " + str(predicted_class[0]))
+
+    predicted_proba_vector = model.predict(prediction_feature) 
+    predicted_proba = predicted_proba_vector[0]
+    for i in range(len(predicted_proba)): 
+        category = le.inverse_transform(np.array([i]))
+        string = category[0] + ": " + format(predicted_proba[i], '.32f')
+        status.append(string)
+    return status
+
+# extracts and returns MFCC spectrogram
+def extract_features(file_name):
+    max_pad_len = 174
+    try:
+        audio, sample_rate = librosa.load(file_name, res_type='kaiser_fast') 
+        mfccs = librosa.feature.mfcc(y=audio, sr=sample_rate, n_mfcc=40)
+        pad_width = max_pad_len - mfccs.shape[1]
+        mfccs = np.pad(mfccs, pad_width=((0, 0), (0, pad_width)), mode='constant')
+        print(mfccs.shape)
+
+    except Exception as e:
+        print("Error encountered while parsing file: ", file_name)
+        print(e)
+        return None 
+     
+    return mfccs
+
+if __name__ == "__main__":
+	app.run()
+```
+
+## Screenshots of UI
+
+# Links
+
+# What We Learned
