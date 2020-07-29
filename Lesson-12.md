@@ -272,6 +272,14 @@ if __name__ == "__main__":
 
 ### Screenshots of UI
 
+![uploading audio](https://cdn.discordapp.com/attachments/727617035328028737/738150114123579422/app_before.png)
+
+![classification example](https://cdn.discordapp.com/attachments/727617035328028737/738150109166043295/app_after.png)
+
 # Links
+
+[Click Here to view the code behind this project.](https://github.com/xyzen/CS490/tree/master/Lesson12)
+
+[Click Here for a video of this project in action.](https://youtu.be/xVmIANwzey0)
 
 # What We Learned
