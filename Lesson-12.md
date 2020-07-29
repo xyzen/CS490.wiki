@@ -1,5 +1,7 @@
 In this lesson, we built a small Flask application to run audio classification of ten different classes of urban noise.
 
+## Preprocessing
+
 First, we downloaded the [UrbanSound8k dataset](https://urbansounddataset.weebly.com/urbansound8k.html), and used librosa to load the .wav files and create a Mel-Frequency Cepstral Cofficient spectrogram (MFCCS) for each. When loading files with librosa, they will automatically be loaded with a sample rate of 22.05KHz, normalized bit depths (between -1 and 1), and a single channel (mono). We use librosa's mfcc function to generate a MFCCS for 40 frequencies, and numpy's pad function to standardize the length of each waveform to 174. Therefore, along with the single channel (mono), each input has the shape: (40, 174, 1).
 
 ```py
