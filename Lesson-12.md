@@ -1,9 +1,6 @@
-# Intro
-In this lesson, we built a small Flask application to run audio classification of ten different classes of urban noise.
+**Lesson 12**: In this lesson, we dived further into machine learning and concepts of model training. We spent a lot of time trying to process on the Raspberry Pi and experienced various issues with compatibility or efficiency as we maneuvered through steps. Ultimately we ended up using a PC to properly obtain results. In the end, we were able to create an audio classification application capable of analyzing against ten different classes of urban audio. We then ported this into a small Flask application to run on a webpage.
 
-# Overview
-
-### Preprocessing
+**Pre-processing**
 
 First, we downloaded the [UrbanSound8k dataset](https://urbansounddataset.weebly.com/urbansound8k.html), and used librosa to load the .wav files and create Mel-Frequency Cepstral Cofficient spectrograms (MFCCSs) for each. When loading files with librosa, they will automatically be loaded with a sample rate of 22.05KHz, normalized bit depths (between -1 and 1), and a single channel (mono). We use librosa's mfcc function to generate MFCCSs for 40 frequencies, and numpy's pad function to standardize the length of each waveform to 174. Therefore, along with the single channel (mono) input, each example has the shape: (40, 174, 1). We then used a pandas dataframe, LabelEncoder, and to_categorical to encode the dataset and labels into numpy arrays to be saved and loaded later for training (x_train, x_test, y_train, y_test, yy, le).
 
@@ -80,7 +77,7 @@ np.save("./preprocessed/yy.npy", yy)
 np.save("./preprocessed/classes.npy", le.classes_)
 ```
 
-### Constructing and training the model
+**Constructing and training the model**
 
 Next, we constructed, trained, and tested a CNN on our preprocessed dataset using keras.
 
@@ -175,7 +172,7 @@ score = model.evaluate(x_test, y_test, verbose=0)
 print("Testing Accuracy: ", score[1])
 ```
 
-### Flask application
+**Flask application**
 
 Finally, we loaded the model into a simple Flask application to allow a user to upload a short .wav file and view the CNN's predicted classification. We used flask-wtf, wtforms, and flask_uploads to handle the UI and filehandling for the application. Once again, we used librosa to load the .wav and generate MFCCSs for the uploaded example before using it as input for the classifier.
 
@@ -270,20 +267,16 @@ if __name__ == "__main__":
 	app.run()
 ```
 
-### Screenshots of UI
-
-Uploading audio:
+**Uploading audio**
 
 ![uploading audio](https://cdn.discordapp.com/attachments/727617035328028737/738150114123579422/app_before.png)
 
-Classification example:
+**Classification example**
 
 ![classification example](https://cdn.discordapp.com/attachments/727617035328028737/738150109166043295/app_after.png)
 
-# Links
+[Link to Youtube Video](https://youtu.be/xVmIANwzey0)
 
-[Click Here to view the code behind this project.](https://github.com/xyzen/CS490/tree/master/Lesson12)
+**Things Learned**
 
-[Click Here for a video of this project in action.](https://youtu.be/xVmIANwzey0)
-
-# What We Learned
+In lesson 12 we learned about various Convolutional Neural Networks. Specifically we learned how to train a CNN on audio spectrograms. We learned how to use the librosa python library for standardizing, normalizing and producing spectorgram from audio waveforms as inputs for machine learning models. In the end, we also learned a lot about compatibility between edge devices and certain machine learning libraries as well as what kind of efficiency to expect from a less powerful device.
